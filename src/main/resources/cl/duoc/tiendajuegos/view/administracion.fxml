@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="507.0" prefWidth="397.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.tiendajuegos.controller.AdministracionController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="637.0" prefWidth="397.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.tiendajuegos.controller.AdministracionController">
    <children>
       <Label text="Administracion">
          <VBox.margin>
@@ -34,7 +34,7 @@
          <VBox.margin>
             <Insets bottom="5.0" />
          </VBox.margin></TextField>
-      <Button fx:id="bntNewFranquicia" mnemonicParsing="false" text="Agregar">
+      <Button fx:id="btnNewFranquicia" mnemonicParsing="false" text="Agregar">
          <VBox.margin>
             <Insets bottom="10.0" />
          </VBox.margin></Button>
@@ -42,7 +42,7 @@
          <VBox.margin>
             <Insets bottom="5.0" left="140.0" />
          </VBox.margin></Label>
-      <ComboBox fx:id="cmbNewEdicion" prefHeight="24.0" prefWidth="193.0" promptText="Selecciona Franquicia">
+      <ComboBox fx:id="cmbFranquiciaEdicion" prefHeight="24.0" prefWidth="193.0" promptText="Selecciona Franquicia">
          <VBox.margin>
             <Insets bottom="5.0" />
          </VBox.margin>
@@ -55,6 +55,21 @@
          <VBox.margin>
             <Insets bottom="10.0" />
          </VBox.margin></Button>
+      <Label text="Agregar Tipo Producto TCG">
+         <VBox.margin>
+            <Insets bottom="5.0" left="110.0" />
+         </VBox.margin>
+      </Label>
+      <TextField fx:id="txtTipoProducto" promptText="Tipo Producto">
+         <VBox.margin>
+            <Insets bottom="5.0" />
+         </VBox.margin>
+      </TextField>
+      <Button fx:id="btnTipoProducto" mnemonicParsing="false" text="Agregar">
+         <VBox.margin>
+            <Insets bottom="10.0" />
+         </VBox.margin>
+      </Button>
       <Label text="Agregar Tipo de Accesorio">
          <VBox.margin>
             <Insets bottom="5.0" left="115.0" />
@@ -84,7 +99,7 @@
             <Insets bottom="10.0" />
          </VBox.margin>
       </Button>
-      <HBox prefHeight="100.0" prefWidth="200.0">
+      <HBox prefHeight="62.0" prefWidth="397.0">
          <children>
             <Button fx:id="btnLimpiarAdmin" mnemonicParsing="false" text="Limpiar ">
                <HBox.margin>
