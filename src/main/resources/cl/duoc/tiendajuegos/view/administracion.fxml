@@ -42,6 +42,11 @@
          <VBox.margin>
             <Insets bottom="5.0" left="140.0" />
          </VBox.margin></Label>
+      <ComboBox prefHeight="24.0" prefWidth="193.0" promptText="Selecciona Franquicia">
+         <VBox.margin>
+            <Insets bottom="5.0" />
+         </VBox.margin>
+      </ComboBox>
       <TextField promptText="Edicion TCG">
          <VBox.margin>
             <Insets bottom="5.0" />
