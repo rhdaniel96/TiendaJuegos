@@ -4,114 +4,246 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="637.0" prefWidth="397.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.tiendajuegos.controller.AdministracionController">
-   <children>
-      <Label text="Administracion">
-         <VBox.margin>
-            <Insets bottom="10.0" left="150.0" />
-         </VBox.margin></Label>
-      <Label text="Agregar Usuario">
-         <VBox.margin>
-            <Insets left="140.0" />
-         </VBox.margin></Label>
-      <TextField fx:id="txtNewUser" promptText="Nombre Usuario">
-         <VBox.margin>
-            <Insets bottom="5.0" />
-         </VBox.margin></TextField>
-      <PasswordField fx:id="pswNewPassword" promptText="Contrasena">
-         <VBox.margin>
-            <Insets bottom="5.0" />
-         </VBox.margin></PasswordField>
-      <Button fx:id="btnNewUser" mnemonicParsing="false" text="Agregar">
-         <VBox.margin>
-            <Insets bottom="10.0" />
-         </VBox.margin></Button>
-      <Label text="Agregar Franquicia TCG">
-         <VBox.margin>
-            <Insets bottom="5.0" left="120.0" />
-         </VBox.margin></Label>
-      <TextField fx:id="txtNewFranquicia" promptText="Franquicia TCG">
-         <VBox.margin>
-            <Insets bottom="5.0" />
-         </VBox.margin></TextField>
-      <Button fx:id="btnNewFranquicia" mnemonicParsing="false" text="Agregar">
-         <VBox.margin>
-            <Insets bottom="10.0" />
-         </VBox.margin></Button>
-      <Label text="Agregar Edicion">
-         <VBox.margin>
-            <Insets bottom="5.0" left="140.0" />
-         </VBox.margin></Label>
-      <ComboBox fx:id="cmbFranquiciaEdicion" prefHeight="24.0" prefWidth="193.0" promptText="Selecciona Franquicia">
-         <VBox.margin>
-            <Insets bottom="5.0" />
-         </VBox.margin>
-      </ComboBox>
-      <TextField fx:id="txtNewEdicion" promptText="Edicion TCG">
-         <VBox.margin>
-            <Insets bottom="5.0" />
-         </VBox.margin></TextField>
-      <Button fx:id="btnNewEdicion" mnemonicParsing="false" text="Agregar">
-         <VBox.margin>
-            <Insets bottom="10.0" />
-         </VBox.margin></Button>
-      <Label text="Agregar Tipo Producto TCG">
-         <VBox.margin>
-            <Insets bottom="5.0" left="110.0" />
-         </VBox.margin>
-      </Label>
-      <TextField fx:id="txtTipoProducto" promptText="Tipo Producto">
-         <VBox.margin>
-            <Insets bottom="5.0" />
-         </VBox.margin>
-      </TextField>
-      <Button fx:id="btnTipoProducto" mnemonicParsing="false" text="Agregar">
-         <VBox.margin>
-            <Insets bottom="10.0" />
-         </VBox.margin>
-      </Button>
-      <Label text="Agregar Tipo de Accesorio">
-         <VBox.margin>
-            <Insets bottom="5.0" left="115.0" />
-         </VBox.margin></Label>
-      <TextField fx:id="txtNewAccesorio" promptText="Tipo Accesorio">
-         <VBox.margin>
-            <Insets bottom="5.0" />
-         </VBox.margin>
-      </TextField>
-      <Button fx:id="btnNewAccesorio" mnemonicParsing="false" text="Agregar">
-         <VBox.margin>
-            <Insets bottom="10.0" />
-         </VBox.margin>
-      </Button>
-      <Label text="Agregar Marca">
-         <VBox.margin>
-            <Insets bottom="5.0" left="150.0" />
-         </VBox.margin>
-      </Label>
-      <TextField fx:id="txtNewMarca" promptText="Marca Accesorio">
-         <VBox.margin>
-            <Insets bottom="5.0" />
-         </VBox.margin>
-      </TextField>
-      <Button fx:id="btnNewMarca" mnemonicParsing="false" text="Agregar">
-         <VBox.margin>
-            <Insets bottom="10.0" />
-         </VBox.margin>
-      </Button>
-      <HBox prefHeight="62.0" prefWidth="397.0">
+<BorderPane
+        xmlns="http://javafx.com/javafx/17.0.12"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="cl.duoc.tiendajuegos.controller.AdministracionController"
+        prefWidth="460.0"
+        prefHeight="650.0">
+
+   <!-- TITULO SUPERIOR -->
+
+   <top>
+      <VBox alignment="CENTER" spacing="8">
+
+         <padding>
+            <Insets top="18" bottom="12"/>
+         </padding>
+
          <children>
-            <Button fx:id="btnLimpiarAdmin" mnemonicParsing="false" text="Limpiar ">
-               <HBox.margin>
-                  <Insets left="100.0" />
-               </HBox.margin>
-            </Button>
-            <Button fx:id="btnBackMenu" mnemonicParsing="false" text="Volver a Menu">
-               <HBox.margin>
-                  <Insets left="50.0" />
-               </HBox.margin>
-            </Button>
+            <Label
+                    text="Administracion"
+                    styleClass="titulo"/>
          </children>
+
+      </VBox>
+   </top>
+
+
+   <!-- FORMULARIOS CON SCROLL VERTICAL -->
+
+   <center>
+      <ScrollPane
+              fitToWidth="true"
+              hbarPolicy="NEVER"
+              vbarPolicy="AS_NEEDED">
+
+         <content>
+
+            <VBox
+                    alignment="TOP_CENTER"
+                    spacing="18">
+
+               <padding>
+                  <Insets top="12"
+                          right="20"
+                          bottom="20"
+                          left="20"/>
+               </padding>
+
+               <children>
+
+                  <!-- AGREGAR USUARIO -->
+
+                  <VBox alignment="CENTER" spacing="7">
+
+                     <Label
+                             text="Agregar Usuario"
+                             styleClass="seccion"/>
+
+                     <TextField
+                             fx:id="txtNewUser"
+                             promptText="Nombre Usuario"
+                             prefWidth="300"
+                             maxWidth="300"/>
+
+                     <PasswordField
+                             fx:id="pswNewPassword"
+                             promptText="Contrasena"
+                             prefWidth="300"
+                             maxWidth="300"/>
+
+                     <Button
+                             fx:id="btnNewUser"
+                             text="Agregar"
+                             prefWidth="180"
+                             mnemonicParsing="false"/>
+
+                  </VBox>
+
+
+                  <!-- AGREGAR FRANQUICIA TCG -->
+
+                  <VBox alignment="CENTER" spacing="7">
+
+                     <Label
+                             text="Agregar Franquicia TCG"
+                             styleClass="seccion"/>
+
+                     <TextField
+                             fx:id="txtNewFranquicia"
+                             promptText="Franquicia TCG"
+                             prefWidth="300"
+                             maxWidth="300"/>
+
+                     <Button
+                             fx:id="btnNewFranquicia"
+                             text="Agregar"
+                             prefWidth="180"
+                             mnemonicParsing="false"/>
+
+                  </VBox>
+
+
+                  <!-- AGREGAR EDICION -->
+
+                  <VBox alignment="CENTER" spacing="7">
+
+                     <Label
+                             text="Agregar Edicion"
+                             styleClass="seccion"/>
+
+                     <ComboBox
+                             fx:id="cmbFranquiciaEdicion"
+                             promptText="Selecciona Franquicia"
+                             prefWidth="300"
+                             maxWidth="300"/>
+
+                     <TextField
+                             fx:id="txtNewEdicion"
+                             promptText="Edicion TCG"
+                             prefWidth="300"
+                             maxWidth="300"/>
+
+                     <Button
+                             fx:id="btnNewEdicion"
+                             text="Agregar"
+                             prefWidth="180"
+                             mnemonicParsing="false"/>
+
+                  </VBox>
+
+
+                  <!-- AGREGAR TIPO PRODUCTO TCG -->
+
+                  <VBox alignment="CENTER" spacing="7">
+
+                     <Label
+                             text="Agregar Tipo Producto TCG"
+                             styleClass="seccion"/>
+
+                     <TextField
+                             fx:id="txtTipoProducto"
+                             promptText="Tipo Producto"
+                             prefWidth="300"
+                             maxWidth="300"/>
+
+                     <Button
+                             fx:id="btnTipoProducto"
+                             text="Agregar"
+                             prefWidth="180"
+                             mnemonicParsing="false"/>
+
+                  </VBox>
+
+
+                  <!-- AGREGAR TIPO DE ACCESORIO -->
+
+                  <VBox alignment="CENTER" spacing="7">
+
+                     <Label
+                             text="Agregar Tipo de Accesorio"
+                             styleClass="seccion"/>
+
+                     <TextField
+                             fx:id="txtNewAccesorio"
+                             promptText="Tipo Accesorio"
+                             prefWidth="300"
+                             maxWidth="300"/>
+
+                     <Button
+                             fx:id="btnNewAccesorio"
+                             text="Agregar"
+                             prefWidth="180"
+                             mnemonicParsing="false"/>
+
+                  </VBox>
+
+
+                  <!-- AGREGAR MARCA -->
+
+                  <VBox alignment="CENTER" spacing="7">
+
+                     <Label
+                             text="Agregar Marca"
+                             styleClass="seccion"/>
+
+                     <TextField
+                             fx:id="txtNewMarca"
+                             promptText="Marca Accesorio"
+                             prefWidth="300"
+                             maxWidth="300"/>
+
+                     <Button
+                             fx:id="btnNewMarca"
+                             text="Agregar"
+                             prefWidth="180"
+                             mnemonicParsing="false"/>
+
+                  </VBox>
+
+               </children>
+
+            </VBox>
+
+         </content>
+      </ScrollPane>
+   </center>
+
+
+   <!-- BOTONES INFERIORES SIEMPRE VISIBLES -->
+
+   <bottom>
+
+      <HBox
+              alignment="CENTER"
+              spacing="12">
+
+         <padding>
+            <Insets top="12"
+                    right="16"
+                    bottom="18"
+                    left="16"/>
+         </padding>
+
+         <children>
+
+            <Button
+                    fx:id="btnLimpiarAdmin"
+                    text="Limpiar"
+                    prefWidth="140"
+                    mnemonicParsing="false"/>
+
+            <Button
+                    fx:id="btnBackMenu"
+                    text="Volver al Menu"
+                    prefWidth="160"
+                    mnemonicParsing="false"/>
+
+         </children>
+
       </HBox>
-   </children>
-</VBox>
+
+   </bottom>
+
+</BorderPane>

@@ -3,36 +3,114 @@
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
 
-<AnchorPane maxHeight="-Infinity"
-            maxWidth="-Infinity"
-            minHeight="-Infinity"
-            minWidth="-Infinity"
-            prefHeight="232.0" prefWidth="325.0"
-            xmlns="http://javafx.com/javafx/17.0.12"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="cl.duoc.tiendajuegos.controller.PantallaInicioController">
-   <children>
-      <VBox layoutX="57.0" layoutY="16.0" prefHeight="200.0" prefWidth="211.0">
+<BorderPane
+        xmlns="http://javafx.com/javafx/17.0.12"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="cl.duoc.tiendajuegos.controller.PantallaInicioController"
+        prefWidth="460.0"
+        prefHeight="430.0">
+
+   <!-- TITULO SUPERIOR -->
+
+   <top>
+      <VBox alignment="CENTER" spacing="8">
+
+         <padding>
+            <Insets top="28" bottom="15"/>
+         </padding>
+
          <children>
-            <Label text="Gestor Tienda Juegos">
-               <VBox.margin>
-                  <Insets bottom="10.0" left="30.0" right="10.0" top="10.0" />
-               </VBox.margin></Label>
-            <TextField fx:id="txtUser" promptText="Usuario">
-               <VBox.margin>
-                  <Insets bottom="10.0" top="10.0" />
-               </VBox.margin></TextField>
-            <PasswordField fx:id="txtPass" promptText="Contrasena">
-               <VBox.margin>
-                  <Insets bottom="10.0" top="10.0" />
-               </VBox.margin></PasswordField>
-            <Label fx:id="lblError" textFill="red" visible="false" managed="false" wrapText="true"/>
-            <Button fx:id="btnIngresar" mnemonicParsing="false" text="Ingresar" onAction="#ingresar">
-               <VBox.margin>
-                  <Insets bottom="10.0" left="70.0" right="10.0" top="10.0" />
-               </VBox.margin></Button>
+
+            <Label
+                    text="TiendaJuegos"
+                    styleClass="titulo"/>
+
+            <Label
+                    text="Gestor de Inventario"/>
+
          </children>
+
       </VBox>
-   </children>
-</AnchorPane>
+   </top>
+
+
+   <!-- FORMULARIO DE ACCESO -->
+
+   <center>
+
+      <VBox
+              alignment="CENTER"
+              spacing="12">
+
+         <padding>
+            <Insets top="20"
+                    right="25"
+                    bottom="35"
+                    left="25"/>
+         </padding>
+
+         <children>
+
+
+            <ImageView
+                    fitWidth="90"
+                    fitHeight="90"
+                    preserveRatio="true">
+
+               <image>
+                  <Image url="@../images/caballo.png"/>
+               </image>
+
+            </ImageView>
+
+
+            <Label
+                    text="Iniciar Sesion"
+                    styleClass="seccion"/>
+
+            <TextField
+                    fx:id="txtUser"
+                    promptText="Usuario"
+                    prefWidth="300"
+                    maxWidth="300"
+                    prefHeight="38"/>
+
+            <PasswordField
+                    fx:id="txtPass"
+                    promptText="Contrasena"
+                    prefWidth="300"
+                    maxWidth="300"
+                    prefHeight="38"/>
+
+            <!-- MENSAJE DE ERROR -->
+
+            <Label
+                    fx:id="lblError"
+                    visible="false"
+                    managed="false"
+                    wrapText="true"
+                    alignment="CENTER"
+                    textAlignment="CENTER"
+                    prefWidth="300"
+                    maxWidth="300"/>
+
+            <!-- BOTON INGRESAR -->
+
+            <Button
+                    fx:id="btnIngresar"
+                    text="Ingresar"
+                    prefWidth="300"
+                    maxWidth="300"
+                    prefHeight="38"
+                    mnemonicParsing="false"
+                    onAction="#ingresar"/>
+
+         </children>
+
+      </VBox>
+
+   </center>
+
+</BorderPane>

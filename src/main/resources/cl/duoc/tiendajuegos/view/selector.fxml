@@ -3,33 +3,170 @@
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
 
-<VBox prefHeight="220.0" prefWidth="184.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.tiendajuegos.controller.SelectorController">
-   <children>
-      <Label prefHeight="16.0" prefWidth="107.0" text="Elija Una opcion">
-         <VBox.margin>
-            <Insets bottom="10.0" left="35.0" right="10.0" top="10.0" />
-         </VBox.margin>
-      </Label>
-      <Button fx:id="btnAdd" mnemonicParsing="false" prefHeight="24.0" prefWidth="192.0" text="Ingresar Producto">
-         <VBox.margin>
-            <Insets bottom="10.0" left="5.0" right="5.0" top="10.0" />
-         </VBox.margin>
-      </Button>
-      <Button fx:id="btnInventario" mnemonicParsing="false" prefHeight="24.0" prefWidth="183.0" text="Ver Inventario">
-         <VBox.margin>
-            <Insets bottom="10.0" left="5.0" right="5.0" />
-         </VBox.margin>
-      </Button>
-      <Button fx:id="btnAdministrar" mnemonicParsing="false" prefHeight="24.0" prefWidth="187.0" text="Administrar">
-         <VBox.margin>
-            <Insets bottom="10.0" left="5.0" right="5.0" />
-         </VBox.margin>
-      </Button>
-      <Button fx:id="btnBackLog" mnemonicParsing="false" text="Volver al Menu Principal">
-         <VBox.margin>
-            <Insets bottom="10.0" left="5.0" right="5.0" />
-         </VBox.margin>
-      </Button>
-   </children>
-</VBox>
+<BorderPane
+        xmlns="http://javafx.com/javafx/17.0.12"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="cl.duoc.tiendajuegos.controller.SelectorController"
+        prefWidth="460.0"
+        prefHeight="480.0">
+
+   <!-- TITULO SUPERIOR -->
+
+   <top>
+
+      <VBox
+              alignment="CENTER"
+              spacing="8">
+
+         <padding>
+            <Insets top="28" bottom="15"/>
+         </padding>
+
+         <children>
+
+            <Label
+                    text="TiendaJuegos"
+                    styleClass="titulo"/>
+
+            <Label
+                    text="Seleccione una opcion"
+                    styleClass="seccion"/>
+
+         </children>
+
+      </VBox>
+
+   </top>
+
+
+   <!-- OPCIONES PRINCIPALES -->
+
+   <center>
+
+      <VBox
+              alignment="CENTER"
+              spacing="16">
+
+         <padding>
+            <Insets top="15"
+                    right="25"
+                    bottom="25"
+                    left="25"/>
+         </padding>
+
+         <children>
+
+
+            <!-- LOGOS TCG -->
+
+            <HBox
+                    alignment="CENTER"
+                    spacing="18">
+
+               <children>
+
+                  <!-- MAGIC THE GATHERING -->
+
+                  <ImageView
+                          fitWidth="180"
+                          fitHeight="95"
+                          preserveRatio="true">
+
+                     <image>
+                        <Image url="@../images/Magic.png"/>
+                     </image>
+
+                  </ImageView>
+
+
+                  <!-- POKEMON TCG -->
+
+                  <ImageView
+                          fitWidth="130"
+                          fitHeight="95"
+                          preserveRatio="true">
+
+                     <image>
+                        <Image url="@../images/Pokemon.png"/>
+                     </image>
+
+                  </ImageView>
+
+               </children>
+
+            </HBox>
+
+
+            <!-- INGRESAR PRODUCTO -->
+
+            <Button
+                    fx:id="btnAdd"
+                    text="Ingresar Producto"
+                    prefWidth="300"
+                    maxWidth="300"
+                    prefHeight="40"
+                    mnemonicParsing="false"/>
+
+
+            <!-- VER INVENTARIO -->
+
+            <Button
+                    fx:id="btnInventario"
+                    text="Ver Inventario"
+                    prefWidth="300"
+                    maxWidth="300"
+                    prefHeight="40"
+                    mnemonicParsing="false"/>
+
+
+            <!-- ADMINISTRACION -->
+
+            <Button
+                    fx:id="btnAdministrar"
+                    text="Administrar"
+                    prefWidth="300"
+                    maxWidth="300"
+                    prefHeight="40"
+                    mnemonicParsing="false"/>
+
+         </children>
+
+      </VBox>
+
+   </center>
+
+
+   <!-- CERRAR SESION -->
+
+   <bottom>
+
+      <VBox
+              alignment="CENTER"
+              spacing="10">
+
+         <padding>
+            <Insets top="15"
+                    right="25"
+                    bottom="28"
+                    left="25"/>
+         </padding>
+
+         <children>
+
+            <Button
+                    fx:id="btnBackLog"
+                    text="Cerrar Sesion"
+                    prefWidth="300"
+                    maxWidth="300"
+                    prefHeight="38"
+                    mnemonicParsing="false"/>
+
+         </children>
+
+      </VBox>
+
+   </bottom>
+
+</BorderPane>

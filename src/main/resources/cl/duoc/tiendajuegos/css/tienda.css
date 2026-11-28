@@ -113,8 +113,10 @@
     -fx-background-radius: 7px;
     -fx-border-radius: 7px;
 
-    -fx-padding: 9px 16px;
+    -fx-padding: 5px 10px;
     -fx-cursor: hand;
+
+    -fx-alignment: CENTER;
 }
 
 .button:hover {
@@ -208,8 +210,18 @@
 
 /* TABLA DE INVENTARIO */
 
+/* TABLA DE INVENTARIO */
+
 .table-view {
     -fx-background-color: #202431;
+    -fx-control-inner-background: #242938;
+    -fx-control-inner-background-alt: #2c3141;
+
+    -fx-selection-bar: #6751b3;
+    -fx-selection-bar-non-focused: #51426f;
+
+    -fx-table-cell-border-color: transparent;
+
     -fx-border-color: #42475b;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
@@ -285,4 +297,85 @@
 
 .scroll-bar .thumb:hover {
     -fx-background-color: #785bd0;
+}
+
+
+/* FONDOS INTERNOS DE TABLEVIEW */
+
+.table-view .virtual-flow,
+.table-view .virtual-flow .clipped-container,
+.table-view .virtual-flow .clipped-container .sheet {
+    -fx-background-color: #202431;
+}
+
+/* ESPACIOS VACIOS DE LA TABLA */
+
+.table-row-cell:empty,
+.table-row-cell:empty .table-cell {
+    -fx-background-color: #202431;
+}
+
+/* ESQUINAS Y ENCABEZADOS */
+
+.table-view .corner,
+.table-view .filler,
+.table-view .column-header-background {
+    -fx-background-color: #34394c;
+}
+
+/* BARRAS DE DESPLAZAMIENTO */
+
+.scroll-bar .track {
+    -fx-background-color: #202431;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: #202431;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-background-color: #a3a7ba;
+}
+
+/* LISTAS DESPLEGABLES */
+
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: #292d3b;
+    -fx-text-fill: #ffffff;
+}
+
+.combo-box-popup .list-view .list-cell:filled:hover,
+.combo-box-popup .list-view .list-cell:filled:selected {
+    -fx-background-color: #6751b3;
+    -fx-text-fill: #ffffff;
+}
+
+/* PANEL LATERAL DE INVENTARIO */
+
+.panel-lateral {
+    -fx-background-color: #202431;
+}
+
+.panel-lateral .label {
+    -fx-alignment: CENTER;
+}
+
+.panel-lateral .button {
+    -fx-alignment: CENTER;
+}
+
+/* CERRAR SESION */
+
+#btnBackLog {
+    -fx-background-color: #34394c;
+    -fx-border-color: #565c73;
+    -fx-border-width: 1px;
+    -fx-border-radius: 7px;
+}
+
+#btnBackLog:hover {
+    -fx-background-color: #505774;
+    -fx-border-color: #9377e7;
 }
