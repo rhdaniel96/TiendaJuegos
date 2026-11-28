@@ -34,4 +34,39 @@ public class UsuarioRepository {
             }
         }
     }
+
+
+    // AGREGAR NUEVO USUARIO
+
+    public boolean agregarUsuario(
+            String usuario,
+            String password) throws SQLException {
+
+        String sql = """
+                INSERT INTO USUARIO (
+                    USUARIO,
+                    PASSWORD
+                )
+                SELECT ?, ?
+                WHERE NOT EXISTS (
+                    SELECT 1
+                    FROM USUARIO
+                    WHERE LOWER(TRIM(USUARIO)) = LOWER(?)
+                )
+                """;
+
+        try (
+                Connection conexion = ConexionDB.getConnection();
+                PreparedStatement ps =
+                        conexion.prepareStatement(sql)
+        ) {
+
+            ps.setString(1, usuario);
+            ps.setString(2, password);
+            ps.setString(3, usuario);
+
+            return ps.executeUpdate() == 1;
+        }
+    }
+
 }

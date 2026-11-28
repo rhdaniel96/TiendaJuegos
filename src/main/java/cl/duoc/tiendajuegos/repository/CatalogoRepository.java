@@ -120,4 +120,128 @@ public class CatalogoRepository {
 
         return opciones;
     }
+
+
+    // AGREGAR FRANQUICIA
+
+    public boolean agregarFranquicia(String franquicia)
+            throws SQLException {
+
+        return insertarCatalogo(
+                "FRANQUICIA",
+                "FRANQUICIA",
+                franquicia
+        );
+    }
+
+
+    // AGREGAR TIPO DE PRODUCTO TCG
+
+    public boolean agregarTipoTCG(String tipoProducto)
+            throws SQLException {
+
+        return insertarCatalogo(
+                "TIPO_PRODUCTO",
+                "TIPOPRODUCTO",
+                tipoProducto
+        );
+    }
+
+
+    // AGREGAR TIPO DE ACCESORIO
+
+    public boolean agregarTipoAccesorio(String tipoAccesorio)
+            throws SQLException {
+
+        return insertarCatalogo(
+                "TIPO_ACCESORIO",
+                "TIPOACCESORIO",
+                tipoAccesorio
+        );
+    }
+
+
+    // AGREGAR MARCA
+
+    public boolean agregarMarca(String marca)
+            throws SQLException {
+
+        return insertarCatalogo(
+                "MARCA",
+                "MARCA",
+                marca
+        );
+    }
+
+
+    // METODO GENERAL PARA INSERTAR EN CATALOGOS
+
+    private boolean insertarCatalogo(
+            String tabla,
+            String columna,
+            String valor) throws SQLException {
+
+        // TABLAS Y COLUMNAS DEFINIDAS INTERNAMENTE
+        // LOS VALORES DEL USUARIO USAN PARAMETROS
+
+        String sql =
+                "INSERT INTO " + tabla + " (" + columna + ") "
+                        + "SELECT ? "
+                        + "WHERE NOT EXISTS ("
+                        + "SELECT 1 FROM " + tabla
+                        + " WHERE LOWER(TRIM(" + columna + ")) "
+                        + "= LOWER(?)"
+                        + ")";
+
+        try (
+                Connection conexion = ConexionDB.getConnection();
+                PreparedStatement ps =
+                        conexion.prepareStatement(sql)
+        ) {
+
+            ps.setString(1, valor);
+            ps.setString(2, valor);
+
+            return ps.executeUpdate() == 1;
+        }
+    }
+
+
+    // AGREGAR EDICION ASOCIADA A FRANQUICIA
+
+    public boolean agregarEdicion(
+            String franquicia,
+            String edicion) throws SQLException {
+
+        String sql = """
+                INSERT INTO EDICION (
+                    IDFRANQUICIA,
+                    EDICION
+                )
+                SELECT
+                    F.IDFRANQUICIA,
+                    ?
+                FROM FRANQUICIA F
+                WHERE F.FRANQUICIA = ?
+                  AND NOT EXISTS (
+                      SELECT 1
+                      FROM EDICION E
+                      WHERE LOWER(TRIM(E.EDICION)) = LOWER(?)
+                  )
+                """;
+
+        try (
+                Connection conexion = ConexionDB.getConnection();
+                PreparedStatement ps =
+                        conexion.prepareStatement(sql)
+        ) {
+
+            ps.setString(1, edicion);
+            ps.setString(2, franquicia);
+            ps.setString(3, edicion);
+
+            return ps.executeUpdate() == 1;
+        }
+    }
+
 }
