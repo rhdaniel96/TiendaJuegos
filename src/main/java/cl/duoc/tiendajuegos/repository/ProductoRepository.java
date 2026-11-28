@@ -233,7 +233,6 @@ public class ProductoRepository {
             case "Max Jugadores" -> "MAXJUGADORES";
             case "Edad Minima" -> "EDADMINIMA";
 
-            case "Franquicia" -> "FRANQUICIA";
             case "Edicion" -> "EDICION";
             case "Tipo Producto" -> "TIPOPRODUCTO";
 
@@ -266,6 +265,70 @@ public class ProductoRepository {
             return filasModificadas == 1;
         }
     }
+
+
+    // ACTUALIZAR FRANQUICIA Y EDICION DE TCG
+
+    public boolean actualizarFranquiciaYEdicion(
+            int idProducto,
+            String franquicia,
+            String edicion) throws SQLException {
+
+        String sql = """
+                UPDATE PRODUCTO
+                SET FRANQUICIA = ?,
+                    EDICION = ?
+                WHERE IDPRODUCTO = ?
+                  AND TIPO = 'T'
+                """;
+
+        try (
+                Connection conexion = ConexionDB.getConnection();
+                PreparedStatement ps = conexion.prepareStatement(sql)
+        ) {
+
+            ps.setString(1, franquicia);
+            ps.setString(2, edicion);
+            ps.setInt(3, idProducto);
+
+            return ps.executeUpdate() == 1;
+        }
+    }
+
+
+
+    // ELIMINAR PRODUCTO DE MARIA DB
+
+    public boolean eliminarProducto(int idProducto)
+            throws SQLException {
+
+        // CONSULTA SQL
+
+        String sql = """
+                DELETE FROM PRODUCTO
+                WHERE IDPRODUCTO = ?
+                """;
+
+        // EJECUTAR ELIMINACION
+
+        try (
+                Connection conexion = ConexionDB.getConnection();
+                PreparedStatement ps = conexion.prepareStatement(sql)
+        ) {
+
+            // IDENTIFICAR PRODUCTO
+
+            ps.setInt(1, idProducto);
+
+            // ELIMINAR REGISTRO
+
+            int filasEliminadas = ps.executeUpdate();
+
+            return filasEliminadas == 1;
+        }
+    }
+
+
 
 
 }

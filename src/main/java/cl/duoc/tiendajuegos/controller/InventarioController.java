@@ -22,9 +22,21 @@ import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import java.util.List;
 
+// EXPORTACION A EXCEL
+
+import javafx.stage.FileChooser;
+
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
 import java.sql.SQLException;
 
-import java.io.IOException;
 
 public class InventarioController {
 
@@ -168,6 +180,14 @@ public class InventarioController {
         // ACTUALIZAR PRODUCTO SELECCIONADO
 
         btnActualizar.setOnAction(event -> actualizarProducto());
+
+        // ELIMINAR PRODUCTO SELECCIONADO
+
+        btnEliminar.setOnAction(event -> eliminarProducto());
+
+        // EXPORTAR INVENTARIO A EXCEL
+
+        btnExportar.setOnAction(event -> exportarExcel());
 
         // VOLVER AL MENU
         btnVolverM.setOnAction(event ->
@@ -636,6 +656,72 @@ public class InventarioController {
                     break;
 
 
+                case "Franquicia": {
+
+                    // VERIFICAR QUE SEA UN PRODUCTO TCG
+
+                    if (!(producto instanceof Tcg)) {
+
+                        throw new IllegalArgumentException(
+                                "La franquicia solo corresponde a productos TCG"
+                        );
+                    }
+
+                    // VALIDAR QUE LA FRANQUICIA EXISTA EN MARIA DB
+
+                    if (!catalogoRepository.listarFranquicias()
+                            .contains(nuevoTexto)) {
+
+                        throw new IllegalArgumentException(
+                                "La franquicia no existe en el catalogo"
+                        );
+                    }
+
+                    // CONSULTAR EDICIONES DE LA NUEVA FRANQUICIA
+
+                    List<String> ediciones =
+                            catalogoRepository.listarEdiciones(nuevoTexto);
+
+                    if (ediciones.isEmpty()) {
+
+                        throw new IllegalArgumentException(
+                                "La franquicia no tiene ediciones disponibles"
+                        );
+                    }
+
+                    // MOSTRAR SELECCION DE EDICION
+
+                    ChoiceDialog<String> dialogo = new ChoiceDialog<>(
+                            ediciones.get(0),
+                            ediciones
+                    );
+
+                    dialogo.setTitle("Seleccionar edicion");
+
+                    dialogo.setHeaderText(
+                            "Nueva franquicia: " + nuevoTexto
+                    );
+
+                    dialogo.setContentText("Seleccione una edicion:");
+
+                    // RECUPERAR LA EDICION SELECCIONADA
+
+                    nuevoValorRelacionado =
+                            dialogo.showAndWait().orElse(null);
+
+                    // CANCELAR SI NO SELECCIONA UNA EDICION
+
+                    if (nuevoValorRelacionado == null) {
+                        return;
+                    }
+
+                    nuevoValor = nuevoTexto;
+
+                    break;
+                }
+
+
+
 
 
                 default:
@@ -670,12 +756,28 @@ public class InventarioController {
                     "¿Esta seguro que desea continuar?"
             );
 
+            // MOSTRAR INFORMACION DE LA EDICION SI CAMBIA LA FRANQUICIA
+
+            String detalleEdicion = "";
+
+            if (columna.equals("Franquicia")) {
+
+                Tcg tcg = (Tcg) producto;
+
+                detalleEdicion =
+                        "\nEdicion anterior: " + tcg.getEdicion()
+                                + "\nNueva edicion: " + nuevoValorRelacionado;
+            }
+
+            // MOSTRAR CONFIRMACION
+
             confirmacion.setContentText(
                     "Producto: " + producto.getNombreProducto()
                             + "\nID: " + producto.getIdProducto()
                             + "\nColumna: " + columna
                             + "\nValor anterior: " + valorAnterior
                             + "\nNuevo valor: " + nuevoValor
+                            + detalleEdicion
             );
 
             confirmacion.getButtonTypes().setAll(
@@ -693,13 +795,33 @@ public class InventarioController {
                 return;
             }
 
+
+
             // ACTUALIZAR EN MARIA DB
 
-            boolean actualizado = productoRepository.actualizarCampo(
-                    producto.getIdProducto(),
-                    columna,
-                    nuevoValor
-            );
+            boolean actualizado;
+
+            // ACTUALIZAR FRANQUICIA Y EDICION SIMULTANEAMENTE
+
+            if (columna.equals("Franquicia")) {
+
+                actualizado =
+                        productoRepository.actualizarFranquiciaYEdicion(
+                                producto.getIdProducto(),
+                                nuevoTexto,
+                                nuevoValorRelacionado
+                        );
+
+            } else {
+
+                // ACTUALIZAR LAS DEMAS COLUMNAS INDIVIDUALMENTE
+
+                actualizado = productoRepository.actualizarCampo(
+                        producto.getIdProducto(),
+                        columna,
+                        nuevoValor
+                );
+            }
 
             if (actualizado) {
 
@@ -757,7 +879,252 @@ public class InventarioController {
     }
 
 
+    private void eliminarProducto() {
 
+        // VERIFICAR SELECCION
+
+        Producto producto = tblInventario
+                .getSelectionModel()
+                .getSelectedItem();
+
+        if (producto == null) {
+
+            mostrarAdvertencia(
+                    "Debe seleccionar un producto para eliminar"
+            );
+
+            return;
+        }
+
+        // MOSTRAR ADVERTENCIA ANTES DE ELIMINAR
+
+        Alert confirmacion = new Alert(
+                Alert.AlertType.WARNING
+        );
+
+        confirmacion.setTitle("Advertencia");
+
+        confirmacion.setHeaderText(
+                "Está por eliminar: " + producto.getNombreProducto()
+        );
+
+        confirmacion.setContentText(
+                "¿Está seguro que desea continuar?"
+        );
+
+        confirmacion.getButtonTypes().setAll(
+                ButtonType.YES,
+                ButtonType.NO
+        );
+
+        ButtonType respuesta = confirmacion
+                .showAndWait()
+                .orElse(ButtonType.NO);
+
+        // CANCELAR SI NO CONFIRMA
+
+        if (respuesta != ButtonType.YES) {
+            return;
+        }
+
+        // ELIMINAR EN MARIA DB
+
+        try {
+
+            boolean eliminado = productoRepository.eliminarProducto(
+                    producto.getIdProducto()
+            );
+
+            if (eliminado) {
+
+                cargarInventario();
+                txtActualizar.clear();
+
+                Alert exito = new Alert(
+                        Alert.AlertType.INFORMATION
+                );
+
+                exito.setTitle("Producto eliminado");
+                exito.setHeaderText(null);
+                exito.setContentText(
+                        "Producto eliminado correctamente"
+                );
+
+                exito.showAndWait();
+
+            } else {
+
+                mostrarAlerta(
+                        "No se encontró el producto en MariaDB"
+                );
+            }
+
+        } catch (SQLException e) {
+
+            mostrarAlerta(
+                    "Error al eliminar el producto de MariaDB"
+            );
+
+            e.printStackTrace();
+        }
+    }
+
+
+    private void exportarExcel() {
+
+        // VERIFICAR QUE EXISTAN PRODUCTOS VISIBLES
+
+        if (tblInventario.getItems().isEmpty()) {
+
+            mostrarAdvertencia(
+                    "No existen productos para exportar"
+            );
+
+            return;
+        }
+
+        // SELECCIONAR DESTINO DEL ARCHIVO
+
+        FileChooser selector = new FileChooser();
+
+        selector.setTitle("Guardar inventario");
+
+        selector.setInitialFileName("inventario.xlsx");
+
+        selector.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter(
+                        "Archivos Excel (*.xlsx)", "*.xlsx"
+                )
+        );
+
+        File archivo = selector.showSaveDialog(
+                tblInventario.getScene().getWindow()
+        );
+
+        // CANCELAR SI NO SELECCIONA UN ARCHIVO
+
+        if (archivo == null) {
+            return;
+        }
+
+        // ASEGURAR EXTENSION XLSX
+
+        if (!archivo.getName().toLowerCase(
+                java.util.Locale.ROOT).endsWith(".xlsx")) {
+
+            archivo = new File(
+                    archivo.getParentFile(),
+                    archivo.getName() + ".xlsx"
+            );
+        }
+
+        // CREAR LIBRO EXCEL
+
+        try (Workbook libro = new XSSFWorkbook()) {
+
+            Sheet hoja = libro.createSheet("Inventario");
+
+            // OBTENER COLUMNAS VISIBLES
+
+            var columnas = tblInventario.getVisibleLeafColumns();
+
+            // CREAR ENCABEZADOS
+
+            Row encabezados = hoja.createRow(0);
+
+            for (int columna = 0;
+                 columna < columnas.size();
+                 columna++) {
+
+                encabezados.createCell(columna).setCellValue(
+                        columnas.get(columna).getText()
+                );
+            }
+
+            // RECORRER PRODUCTOS FILTRADOS Y ORDENADOS
+
+            for (int fila = 0;
+                 fila < tblInventario.getItems().size();
+                 fila++) {
+
+                Producto producto =
+                        tblInventario.getItems().get(fila);
+
+                Row filaExcel = hoja.createRow(fila + 1);
+
+                for (int columna = 0;
+                     columna < columnas.size();
+                     columna++) {
+
+                    var observable = columnas.get(columna)
+                            .getCellObservableValue(producto);
+
+                    Object valor = observable == null
+                            ? null : observable.getValue();
+
+                    Cell celda = filaExcel.createCell(columna);
+
+                    // CONSERVAR VALORES NUMERICOS
+
+                    if (valor instanceof Number numero) {
+
+                        celda.setCellValue(numero.doubleValue());
+
+                    } else if (valor != null) {
+
+                        celda.setCellValue(valor.toString());
+                    }
+                }
+            }
+
+            // AJUSTAR ANCHO DE COLUMNAS
+
+            for (int columna = 0;
+                 columna < columnas.size();
+                 columna++) {
+
+                hoja.autoSizeColumn(columna);
+            }
+
+            // GUARDAR ARCHIVO EN DISCO
+
+            try (FileOutputStream salida =
+                         new FileOutputStream(archivo)) {
+
+                libro.write(salida);
+            }
+
+            // INFORMAR RESULTADO
+
+            Alert exito = new Alert(
+                    Alert.AlertType.INFORMATION
+            );
+
+            exito.setTitle("Exportacion correcta");
+            exito.setHeaderText(null);
+            exito.setContentText(
+                    "Inventario exportado correctamente"
+            );
+
+            exito.showAndWait();
+
+        } catch (IOException e) {
+
+            mostrarAlerta(
+                    "Error al guardar el archivo Excel"
+            );
+
+            e.printStackTrace();
+
+        } catch (RuntimeException e) {
+
+            mostrarAlerta(
+                    "Error al generar el archivo Excel"
+            );
+
+            e.printStackTrace();
+        }
+    }
 
 
 
@@ -895,6 +1262,7 @@ public class InventarioController {
 
         return observable.getValue().toString();
     }
+
 
 
 

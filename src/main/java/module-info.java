@@ -8,6 +8,11 @@ module cl.duoc.tiendajuegos {
     requires java.sql;
     requires org.mariadb.jdbc;
 
+    // APACHE POI - EXCEL
+
+    requires org.apache.poi.poi;
+    requires org.apache.poi.ooxml;
+
     // Permite cargar elementos FXML del paquete principal
     opens cl.duoc.tiendajuegos to javafx.fxml;
 

@@ -71,6 +71,16 @@
             <version>4.0.0</version>
         </dependency>
 
+
+        <!-- EXPORTAR ARCHIVOS EXCEL -->
+
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>5.5.1</version>
+        </dependency>
+
+
     </dependencies>
 
     <build>
