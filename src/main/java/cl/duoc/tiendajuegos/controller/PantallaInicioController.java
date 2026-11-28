@@ -8,6 +8,7 @@ import javafx.scene.control.Label;
 
 import cl.duoc.tiendajuegos.Main;
 import cl.duoc.tiendajuegos.repository.UsuarioRepository;
+import cl.duoc.tiendajuegos.SesionUsuario;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Alert;
 
@@ -49,11 +50,24 @@ public class PantallaInicioController {
         //
 
         try {
-            if(usuarioRepository.validarUsuario(usuario, password)) {
+
+            if (usuarioRepository.validarUsuario(usuario, password)) {
+
+                // GUARDAR EL USUARIO AUTENTICADO
+
+                SesionUsuario.iniciarSesion(usuario);
+
+                // ABRIR MENU PRINCIPAL
+
                 Main.cambiarVista(event, "selector.fxml");
+
             } else {
+
+                SesionUsuario.cerrarSesion();
+
                 mostrarError("Usuario o contrasena incorrectos");
             }
+
         } catch (SQLException e) {
 
             mostrarAlerta("Error de Conexion con la Base de Datos");
