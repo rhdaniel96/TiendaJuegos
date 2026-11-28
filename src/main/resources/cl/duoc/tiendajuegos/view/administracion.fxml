@@ -14,15 +14,15 @@
          <VBox.margin>
             <Insets left="140.0" />
          </VBox.margin></Label>
-      <TextField promptText="Nombre Usuario">
+      <TextField fx:id="txtNewUser" promptText="Nombre Usuario">
          <VBox.margin>
             <Insets bottom="5.0" />
          </VBox.margin></TextField>
-      <PasswordField promptText="Contrasena">
+      <PasswordField fx:id="pswNewPassword" promptText="Contrasena">
          <VBox.margin>
             <Insets bottom="5.0" />
          </VBox.margin></PasswordField>
-      <Button mnemonicParsing="false" text="Agregar">
+      <Button fx:id="btnNewUser" mnemonicParsing="false" text="Agregar">
          <VBox.margin>
             <Insets bottom="10.0" />
          </VBox.margin></Button>
@@ -30,11 +30,11 @@
          <VBox.margin>
             <Insets bottom="5.0" left="120.0" />
          </VBox.margin></Label>
-      <TextField promptText="Franquicia TCG">
+      <TextField fx:id="txtNewFranquicia" promptText="Franquicia TCG">
          <VBox.margin>
             <Insets bottom="5.0" />
          </VBox.margin></TextField>
-      <Button mnemonicParsing="false" text="Agregar">
+      <Button fx:id="bntNewFranquicia" mnemonicParsing="false" text="Agregar">
          <VBox.margin>
             <Insets bottom="10.0" />
          </VBox.margin></Button>
@@ -42,16 +42,16 @@
          <VBox.margin>
             <Insets bottom="5.0" left="140.0" />
          </VBox.margin></Label>
-      <ComboBox prefHeight="24.0" prefWidth="193.0" promptText="Selecciona Franquicia">
+      <ComboBox fx:id="cmbNewEdicion" prefHeight="24.0" prefWidth="193.0" promptText="Selecciona Franquicia">
          <VBox.margin>
             <Insets bottom="5.0" />
          </VBox.margin>
       </ComboBox>
-      <TextField promptText="Edicion TCG">
+      <TextField fx:id="txtNewEdicion" promptText="Edicion TCG">
          <VBox.margin>
             <Insets bottom="5.0" />
          </VBox.margin></TextField>
-      <Button mnemonicParsing="false" text="Agregar">
+      <Button fx:id="btnNewEdicion" mnemonicParsing="false" text="Agregar">
          <VBox.margin>
             <Insets bottom="10.0" />
          </VBox.margin></Button>
@@ -59,12 +59,12 @@
          <VBox.margin>
             <Insets bottom="5.0" left="115.0" />
          </VBox.margin></Label>
-      <TextField promptText="Tipo Accesorio">
+      <TextField fx:id="txtNewAccesorio" promptText="Tipo Accesorio">
          <VBox.margin>
             <Insets bottom="5.0" />
          </VBox.margin>
       </TextField>
-      <Button mnemonicParsing="false" text="Agregar">
+      <Button fx:id="btnNewAccesorio" mnemonicParsing="false" text="Agregar">
          <VBox.margin>
             <Insets bottom="10.0" />
          </VBox.margin>
@@ -74,24 +74,24 @@
             <Insets bottom="5.0" left="150.0" />
          </VBox.margin>
       </Label>
-      <TextField promptText="Marca Accesorio">
+      <TextField fx:id="txtNewMarca" promptText="Marca Accesorio">
          <VBox.margin>
             <Insets bottom="5.0" />
          </VBox.margin>
       </TextField>
-      <Button mnemonicParsing="false" text="Agregar">
+      <Button fx:id="btnNewMarca" mnemonicParsing="false" text="Agregar">
          <VBox.margin>
             <Insets bottom="10.0" />
          </VBox.margin>
       </Button>
       <HBox prefHeight="100.0" prefWidth="200.0">
          <children>
-            <Button mnemonicParsing="false" text="Limpiar ">
+            <Button fx:id="btnLimpiarAdmin" mnemonicParsing="false" text="Limpiar ">
                <HBox.margin>
                   <Insets left="100.0" />
                </HBox.margin>
             </Button>
-            <Button mnemonicParsing="false" text="Volver a Menu">
+            <Button fx:id="btnBackMenu" mnemonicParsing="false" text="Volver a Menu">
                <HBox.margin>
                   <Insets left="50.0" />
                </HBox.margin>
