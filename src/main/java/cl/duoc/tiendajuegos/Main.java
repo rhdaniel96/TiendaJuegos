@@ -30,6 +30,14 @@ public class Main extends Application {
 
         Scene scene = new Scene(loader.load());
 
+        // APLICAR ESTILO CSS GLOBAL
+
+        scene.getStylesheets().add(
+                Main.class.getResource(
+                        "/cl/duoc/tiendajuegos/css/tienda.css"
+                ).toExternalForm()
+        );
+
         stage.setTitle("Tienda de Juegos");
         stage.setScene(scene);
         stage.sizeToScene();

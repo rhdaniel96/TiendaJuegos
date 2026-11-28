@@ -1,0 +1,288 @@
+
+/* ==========================================
+   TIENDAJUEGOS - ARCADE ELEGANTE
+   ========================================== */
+
+
+/* ESTILO GENERAL */
+
+.root {
+    -fx-background-color: #171923;
+    -fx-font-family: "System";
+    -fx-font-size: 13px;
+    -fx-focus-color: #9377e7;
+    -fx-faint-focus-color: transparent;
+}
+
+
+/* ETIQUETAS Y TITULOS */
+
+.label {
+    -fx-text-fill: #e8e9f2;
+}
+
+.titulo {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.seccion {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #c8b7ff;
+}
+
+#lblError {
+    -fx-text-fill: #ff738d;
+}
+
+
+/* CAMPOS DE TEXTO */
+
+.text-field,
+.password-field {
+    -fx-background-color: #292d3b;
+    -fx-text-fill: #ffffff;
+    -fx-prompt-text-fill: #a3a7ba;
+
+    -fx-border-color: #454a5d;
+    -fx-border-width: 1px;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+
+    -fx-padding: 8px 11px;
+}
+
+.text-field:focused,
+.password-field:focused {
+    -fx-border-color: #a18aff;
+    -fx-background-color: #303447;
+}
+
+
+/* COMBOBOX */
+
+.combo-box {
+    -fx-background-color: #292d3b;
+    -fx-border-color: #454a5d;
+    -fx-border-width: 1px;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+}
+
+.combo-box:focused {
+    -fx-border-color: #a18aff;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: transparent;
+    -fx-padding: 7px 10px;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #c8b7ff;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #292d3b;
+    -fx-border-color: #454a5d;
+}
+
+.combo-box-popup .list-cell:filled:hover {
+    -fx-background-color: #51426f;
+}
+
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: #6751b3;
+}
+
+
+/* BOTONES GENERALES */
+
+.button {
+    -fx-background-color: #3c4156;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+
+    -fx-background-radius: 7px;
+    -fx-border-radius: 7px;
+
+    -fx-padding: 9px 16px;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #545b77;
+}
+
+.button:pressed {
+    -fx-background-color: #292d3b;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
+}
+
+
+/* BOTONES PRINCIPALES */
+
+#btnIngresar,
+#btnAdd,
+#btnAdministrar,
+#btnNewUser,
+#btnNewFranquicia,
+#btnNewEdicion,
+#btnTipoProducto,
+#btnNewAccesorio,
+#btnNewMarca {
+    -fx-background-color: #785bd0;
+    -fx-text-fill: #ffffff;
+}
+
+#btnIngresar:hover,
+#btnAdd:hover,
+#btnAdministrar:hover,
+#btnNewUser:hover,
+#btnNewFranquicia:hover,
+#btnNewEdicion:hover,
+#btnTipoProducto:hover,
+#btnNewAccesorio:hover,
+#btnNewMarca:hover {
+    -fx-background-color: #9277eb;
+}
+
+
+/* BOTON ELIMINAR */
+
+#btnEliminar {
+    -fx-background-color: #b84057;
+    -fx-text-fill: #ffffff;
+}
+
+#btnEliminar:hover {
+    -fx-background-color: #d3526a;
+}
+
+
+/* BOTON EXPORTAR */
+
+#btnExportar {
+    -fx-background-color: #d5a454;
+    -fx-text-fill: #171923;
+}
+
+#btnExportar:hover {
+    -fx-background-color: #edbd72;
+}
+
+
+/* CHECKBOX */
+
+.check-box {
+    -fx-text-fill: #e8e9f2;
+}
+
+.check-box .box {
+    -fx-background-color: #292d3b;
+    -fx-border-color: #777d93;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #785bd0;
+    -fx-border-color: #785bd0;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #ffffff;
+}
+
+
+/* TABLA DE INVENTARIO */
+
+.table-view {
+    -fx-background-color: #202431;
+    -fx-border-color: #42475b;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #34394c;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+}
+
+.table-row-cell:even {
+    -fx-background-color: #242938;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #2c3141;
+}
+
+.table-row-cell:empty {
+    -fx-background-color: #202431;
+}
+
+.table-cell {
+    -fx-text-fill: #e8e9f2;
+    -fx-border-color: transparent;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 6px 8px;
+}
+
+.table-cell:selected {
+    -fx-background-color: #6751b3;
+    -fx-text-fill: #ffffff;
+}
+
+.table-row-cell:filled:selected {
+    -fx-background-color: #51426f;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #a3a7ba;
+}
+
+
+/* SCROLLPANE */
+
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: #171923;
+}
+
+
+/* BARRAS DE DESPLAZAMIENTO */
+
+.scroll-bar {
+    -fx-background-color: #202431;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #565c73;
+    -fx-background-radius: 6px;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #785bd0;
+}
